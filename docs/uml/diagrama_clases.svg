@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="690" viewBox="0 0 1120 690">
+  <defs>
+    <style>
+      .title { font-family: Arial, sans-serif; font-size: 20px; font-weight: bold; fill: #1e293b; }
+      .subtitle { font-family: Arial, sans-serif; font-size: 13px; fill: #475569; }
+      .pkg { fill: #f8fafc; stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 6,4; }
+      .pkg-label { font-family: Arial, sans-serif; font-size: 12px; font-weight: bold; fill: #334155; }
+      .box { fill: #ffffff; stroke: #1e3a8a; stroke-width: 1.8; }
+      .box-header { fill: #1e3a8a; }
+      .box-header-iface { fill: #0f766e; }
+      .box-header-proxy { fill: #4338ca; }
+      .class-name { font-family: Arial, sans-serif; font-size: 13px; font-weight: bold; fill: #ffffff; }
+      .stereotype { font-family: Arial, sans-serif; font-size: 11px; font-style: italic; fill: #e2e8f0; }
+      .member { font-family: Consolas, monospace; font-size: 11px; fill: #1e293b; }
+      .rel-label { font-family: Arial, sans-serif; font-size: 11px; fill: #334155; }
+    </style>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#334155" />
+    </marker>
+    <marker id="impl" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L11,6 L0,12 z" fill="#ffffff" stroke="#0f766e" stroke-width="1.5"/>
+    </marker>
+  </defs>
+
+  <rect width="1120" height="690" fill="#f1f5f9"/>
+  <text x="30" y="36" class="title">Diagrama de Clases UML — Patrón Proxy (Acceso Controlado y Carga Diferida)</text>
+  <text x="30" y="56" class="subtitle">Paquete base: mx.com.cuh.documentos | Proxy y Objeto Real comparten la interfaz DocumentoConfidencial</text>
+
+  <!-- Paquete Cliente -->
+  <rect x="30" y="90" width="320" height="230" rx="8" class="pkg"/>
+  <text x="45" y="112" class="pkg-label">paquete: cliente</text>
+
+  <rect x="55" y="135" width="270" height="155" rx="4" class="box"/>
+  <rect x="55" y="135" width="270" height="38" rx="4" class="box-header"/>
+  <text x="190" y="150" text-anchor="middle" class="stereotype">&lt;&lt;Cliente&gt;&gt;</text>
+  <text x="190" y="166" text-anchor="middle" class="class-name">ClienteVisorDocumentos</text>
+  <text x="67" y="193" class="member">- documento: DocumentoConfidencial</text>
+  <line x1="55" y1="205" x2="325" y2="205" stroke="#cbd5e1"/>
+  <text x="67" y="227" class="member">+ ClienteVisorDocumentos(doc)</text>
+  <text x="67" y="245" class="member">+ abrirDocumento(usuario): void</text>
+  <text x="67" y="263" class="member">+ imprimirEstado(): void</text>
+
+  <!-- Paquete Real -->
+  <rect x="420" y="90" width="670" height="260" rx="8" class="pkg"/>
+  <text x="435" y="112" class="pkg-label">paquete: real</text>
+
+  <!-- Subject Interface -->
+  <rect x="445" y="135" width="320" height="130" rx="4" class="box"/>
+  <rect x="445" y="135" width="320" height="38" rx="4" class="box-header-iface"/>
+  <text x="605" y="150" text-anchor="middle" class="stereotype">&lt;&lt;Subject Interface&gt;&gt;</text>
+  <text x="605" y="166" text-anchor="middle" class="class-name">DocumentoConfidencial</text>
+  <text x="457" y="195" class="member">+ mostrarContenido(solicitante): void</text>
+  <text x="457" y="215" class="member">+ obtenerResumenMetadatos(): String</text>
+
+  <!-- UsuarioSolicitante -->
+  <rect x="805" y="135" width="260" height="130" rx="4" class="box"/>
+  <rect x="805" y="135" width="260" height="38" rx="4" class="box-header"/>
+  <text x="935" y="150" text-anchor="middle" class="stereotype">&lt;&lt;Entidad Seguridad&gt;&gt;</text>
+  <text x="935" y="166" text-anchor="middle" class="class-name">UsuarioSolicitante</text>
+  <text x="817" y="193" class="member">- nombre: String</text>
+  <text x="817" y="209" class="member">- rol: String</text>
+  <line x1="805" y1="220" x2="1065" y2="220" stroke="#cbd5e1"/>
+  <text x="817" y="240" class="member">+ getNombre() / getRol(): String</text>
+
+  <!-- RealSubject -->
+  <rect x="650" y="425" width="415" height="215" rx="4" class="box"/>
+  <rect x="650" y="425" width="415" height="38" rx="4" class="box-header"/>
+  <text x="857" y="440" text-anchor="middle" class="stereotype">&lt;&lt;RealSubject&gt;&gt;</text>
+  <text x="857" y="456" text-anchor="middle" class="class-name">DocumentoConfidencialReal</text>
+  <text x="662" y="483" class="member">- codigoDocumento: String</text>
+  <text x="662" y="499" class="member">- titulo: String</text>
+  <text x="662" y="515" class="member">- contenidoDescifrado: String</text>
+  <line x1="650" y1="527" x2="1065" y2="527" stroke="#cbd5e1"/>
+  <text x="662" y="549" class="member">- cargarYDescifrarDesdeBoveda(): String</text>
+  <text x="662" y="567" class="member">+ mostrarContenido(solicitante): void</text>
+  <text x="662" y="585" class="member">+ obtenerResumenMetadatos(): String</text>
+
+  <!-- Paquete Proxy -->
+  <rect x="30" y="385" width="555" height="275" rx="8" class="pkg"/>
+  <text x="45" y="407" class="pkg-label">paquete: proxy</text>
+
+  <rect x="55" y="425" width="505" height="215" rx="4" class="box"/>
+  <rect x="55" y="425" width="505" height="38" rx="4" class="box-header-proxy"/>
+  <text x="307" y="440" text-anchor="middle" class="stereotype">&lt;&lt;Protection &amp; Virtual Proxy&gt;&gt;</text>
+  <text x="307" y="456" text-anchor="middle" class="class-name">ProxyDocumentoConfidencial</text>
+  <text x="67" y="483" class="member">- ROLES_AUTORIZADOS: Set&lt;String&gt;</text>
+  <text x="67" y="499" class="member">- documentoReal: DocumentoConfidencialReal</text>
+  <text x="67" y="515" class="member">- lecturasAutorizadas / intentosDenegados: int</text>
+  <line x1="55" y1="527" x2="560" y2="527" stroke="#cbd5e1"/>
+  <text x="67" y="549" class="member">+ mostrarContenido(solicitante): void</text>
+  <text x="67" y="567" class="member">+ obtenerResumenMetadatos(): String</text>
+  <text x="67" y="585" class="member">- tienePermiso(solicitante): boolean</text>
+
+  <!-- Relaciones -->
+  <line x1="325" y1="200" x2="445" y2="200" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="342" y="191" class="rel-label">depende de</text>
+
+  <line x1="340" y1="425" x2="535" y2="265" stroke="#0f766e" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#impl)"/>
+  <line x1="820" y1="425" x2="675" y2="265" stroke="#0f766e" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#impl)"/>
+
+  <line x1="560" y1="530" x2="650" y2="530" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="566" y="520" class="rel-label">crea / delega</text>
+</svg>

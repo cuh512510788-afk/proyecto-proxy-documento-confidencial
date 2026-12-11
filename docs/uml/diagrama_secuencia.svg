@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="760" viewBox="0 0 1120 760">
+  <defs>
+    <style>
+      .title { font-family: Arial, sans-serif; font-size: 20px; font-weight: bold; fill: #1e293b; }
+      .subtitle { font-family: Arial, sans-serif; font-size: 13px; fill: #475569; }
+      .actor-box { fill: #1e3a8a; stroke: #0f172a; stroke-width: 1.5; }
+      .proxy-box { fill: #4338ca; stroke: #0f172a; stroke-width: 1.5; }
+      .real-box { fill: #0f766e; stroke: #0f172a; stroke-width: 1.5; }
+      .actor-text { font-family: Arial, sans-serif; font-size: 12px; font-weight: bold; fill: #ffffff; }
+      .lifeline { stroke: #64748b; stroke-width: 1.5; stroke-dasharray: 6,5; }
+      .msg { font-family: Consolas, monospace; font-size: 11px; fill: #0f172a; }
+      .err { font-family: Consolas, monospace; font-size: 11px; fill: #b91c1c; font-weight: bold; }
+      .ok { font-family: Consolas, monospace; font-size: 11px; fill: #047857; font-weight: bold; }
+      .frame { fill: none; stroke: #475569; stroke-width: 1.4; }
+      .frame-tag { fill: #e2e8f0; stroke: #475569; stroke-width: 1.2; }
+      .frame-label { font-family: Arial, sans-serif; font-size: 11px; font-weight: bold; fill: #1e293b; }
+    </style>
+    <marker id="seq-arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#1e293b"/>
+    </marker>
+    <marker id="seq-err" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#b91c1c"/>
+    </marker>
+    <marker id="seq-ok" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#047857"/>
+    </marker>
+  </defs>
+
+  <rect width="1120" height="760" fill="#f8fafc"/>
+  <text x="30" y="36" class="title">Diagrama de Secuencia UML — Control de Acceso, Carga Diferida y Reutilización</text>
+  <text x="30" y="56" class="subtitle">Flujo de 3 solicitudes: denegada, primera autorizada (creación bajo demanda) y segunda autorizada (reutilización)</text>
+
+  <!-- Participantes -->
+  <rect x="60" y="80" width="210" height="42" rx="5" class="actor-box"/>
+  <text x="165" y="106" text-anchor="middle" class="actor-text">ClienteVisorDocumentos</text>
+
+  <rect x="415" y="80" width="245" height="42" rx="5" class="proxy-box"/>
+  <text x="537" y="106" text-anchor="middle" class="actor-text">ProxyDocumentoConfidencial</text>
+
+  <rect x="815" y="80" width="240" height="42" rx="5" class="real-box"/>
+  <text x="935" y="106" text-anchor="middle" class="actor-text">DocumentoConfidencialReal</text>
+
+  <!-- Lineas de vida -->
+  <line x1="165" y1="122" x2="165" y2="730" class="lifeline"/>
+  <line x1="537" y1="122" x2="537" y2="730" class="lifeline"/>
+  <line x1="935" y1="122" x2="935" y2="730" class="lifeline"/>
+
+  <!-- Caso 1: Denegado -->
+  <rect x="90" y="145" width="520" height="115" class="frame"/>
+  <rect x="90" y="145" width="215" height="22" class="frame-tag"/>
+  <text x="98" y="160" class="frame-label">1. Solicitud No Autorizada (Becario)</text>
+
+  <line x1="165" y1="190" x2="537" y2="190" stroke="#1e293b" stroke-width="1.6" marker-end="url(#seq-arrow)"/>
+  <text x="180" y="183" class="msg">mostrarContenido(becario)</text>
+
+  <line x1="537" y1="235" x2="165" y2="235" stroke="#b91c1c" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#seq-err)"/>
+  <text x="180" y="228" class="err">ACCESO DENEGADO (No instancia Real)</text>
+
+  <!-- Caso 2: Primera Autorizada -->
+  <rect x="90" y="280" width="940" height="220" class="frame"/>
+  <rect x="90" y="280" width="295" height="22" class="frame-tag"/>
+  <text x="98" y="295" class="frame-label">2. Primera Lectura Autorizada (Carga Diferida)</text>
+
+  <line x1="165" y1="325" x2="537" y2="325" stroke="#1e293b" stroke-width="1.6" marker-end="url(#seq-arrow)"/>
+  <text x="180" y="318" class="msg">mostrarContenido(arquitecta)</text>
+
+  <line x1="537" y1="370" x2="935" y2="370" stroke="#1e293b" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#seq-arrow)"/>
+  <text x="555" y="363" class="msg">&lt;&lt;create&gt;&gt; new DocumentoConfidencialReal()</text>
+
+  <line x1="537" y1="425" x2="935" y2="425" stroke="#1e293b" stroke-width="1.6" marker-end="url(#seq-arrow)"/>
+  <text x="555" y="418" class="msg">mostrarContenido(arquitecta)</text>
+
+  <line x1="537" y1="475" x2="165" y2="475" stroke="#047857" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#seq-ok)"/>
+  <text x="180" y="468" class="ok">Contenido descifrado entregado</text>
+
+  <!-- Caso 3: Segunda Autorizada (Reutilizacion) -->
+  <rect x="90" y="520" width="940" height="175" class="frame"/>
+  <rect x="90" y="520" width="320" height="22" class="frame-tag"/>
+  <text x="98" y="535" class="frame-label">3. Lectura Posterior Autorizada (Reutilización)</text>
+
+  <line x1="165" y1="568" x2="537" y2="568" stroke="#1e293b" stroke-width="1.6" marker-end="url(#seq-arrow)"/>
+  <text x="180" y="561" class="msg">mostrarContenido(auditor)</text>
+
+  <line x1="537" y1="618" x2="935" y2="618" stroke="#1e293b" stroke-width="1.6" marker-end="url(#seq-arrow)"/>
+  <text x="555" y="611" class="msg">mostrarContenido(auditor) [Instancia reutilizada]</text>
+
+  <line x1="537" y1="668" x2="165" y2="668" stroke="#047857" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#seq-ok)"/>
+  <text x="180" y="661" class="ok">Contenido entregado sin recargar bóveda</text>
+</svg>
